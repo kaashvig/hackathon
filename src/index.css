@@ -1,0 +1,186 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* AI Builder Design System - Professional SaaS Theme */
+
+@layer base {
+  :root {
+    /* Core Brand Colors */
+    --background: 222 27% 8%;
+    --foreground: 210 40% 98%;
+    --surface: 222 20% 12%;
+    --surface-hover: 222 20% 16%;
+
+    /* Brand Gradients */
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+
+    /* Semantic UI Colors */
+    --card: 222 20% 12%;
+    --card-foreground: 210 40% 98%;
+    --card-hover: 222 20% 16%;
+
+    --popover: 222 20% 12%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 210 40% 98%;
+    --primary-hover: 217 91% 65%;
+
+    --secondary: 222 20% 16%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 222 20% 16%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 197 100% 63%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 222 20% 20%;
+    --input: 222 20% 16%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.75rem;
+
+    /* Builder Specific Colors */
+    --canvas: 222 23% 10%;
+    --sidebar: 222 20% 12%;
+    --toolbar: 222 20% 14%;
+    --component-preview: 222 15% 15%;
+    --code-bg: 222 25% 6%;
+
+    /* Status Colors */
+    --success: 142 76% 36%;
+    --warning: 38 92% 50%;
+    --info: 200 98% 39%;
+  }
+
+  .dark {
+    --background: 222 27% 8%;
+    --foreground: 210 40% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+    font-variation-settings: "opsz" 32;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
+  }
+}
+
+@layer components {
+  /* Hero Gradient Text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-blue-400 via-purple-500 to-cyan-400 bg-clip-text text-transparent;
+  }
+
+  /* Glass morphism effects */
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+
+  .glass-hover {
+    @apply hover:bg-white/10 transition-all duration-300;
+  }
+
+  /* Component animations */
+  .float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+
+  /* Grid patterns */
+  .grid-pattern {
+    background-image: 
+      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  /* Code syntax highlighting */
+  .code-block {
+    @apply bg-code-bg rounded-lg p-4 font-mono text-sm border border-border;
+  }
+
+  /* Builder specific styles */
+  .canvas-area {
+    @apply bg-canvas border-2 border-dashed border-border/50 rounded-lg min-h-96;
+  }
+
+  .component-palette {
+    @apply bg-sidebar border-r border-border;
+  }
+
+  .properties-panel {
+    @apply bg-sidebar border-l border-border;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Custom component variants */
+.btn-hero {
+  @apply bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105;
+}
+
+.btn-ghost {
+  @apply bg-transparent border border-border hover:bg-surface-hover text-foreground px-6 py-2 rounded-lg transition-all duration-300;
+}
+
+.card-feature {
+  @apply glass glass-hover rounded-xl p-6 transition-all duration-300 hover:scale-105;
+}
+
+.input-modern {
+  @apply bg-input border border-border rounded-lg px-4 py-3 text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300;
+}
